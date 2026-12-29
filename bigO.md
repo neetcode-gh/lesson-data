@@ -176,7 +176,7 @@ while nums:
 
 ## O( 2^n )
 
-Exponential time complexity. The runtime of the algorithm grows exponentially with the input size. For example, generating all permutations of an array is O(2^n) because there are 2^n possible permutations.
+Exponential time complexity. The runtime of the algorithm grows exponentially with the input size. For example, generating all subsets of an array is O(2^n) because each element is either included or not, which gives 2^n possible subsets.
 
 ![](https://nc-gifs.pages.dev/2%5En.gif)
 
@@ -186,12 +186,12 @@ def recursion(i, nums):
     if i == len(nums):
         return 0
     branch1 = recursion(i + 1, nums)
-    branch2 = recursion(i + 2, nums)
+    branch2 = recursion(i + 1, nums)
 ```
 
 ## O( c^n )
 
-Exponential time complexity. The runtime of the algorithm grows exponentially with the input size. For example, generating all permutations of an array is O(2^n) because there are 2^n possible permutations.
+Exponential time complexity. The runtime of the algorithm grows exponentially with the input size. For example, generating all strings of length n from an alphabet of c characters is O(c^n) because there are c choices for each position, which gives c^n possible strings.
 
 ```python
 # c branches, where c is sometimes n.
@@ -199,8 +199,8 @@ def recursion(i, nums, c):
     if i == len(nums):
         return 0
     
-    for j in range(i, i + c):
-        branch = recursion(j + 1, nums)
+    for j in range(c):
+        branch = recursion(i + 1, nums, c)
 ```
 
 ## O( n! )
